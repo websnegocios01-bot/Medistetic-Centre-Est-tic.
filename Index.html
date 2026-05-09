@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medistetic · Clínica Médico-Estética · Martorell</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --white:#FFFFFF;
+  --snow:#F8F9FB;
+  --navy:#0D1B2A;
+  --navy2:#1A2E45;
+  --blue:#1B4F72;
+  --gold:#C5A46A;
+  --gold2:#A07840;
+  --mid:#4A6080;
+  --light:#8FA3BB;
+  --rose:#F5EAEA;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--white);color:var(--navy);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);border-bottom:1px solid rgba(197,164,106,0.25);padding:0 5%;}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:72px;}
+.logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:400;letter-spacing:3px;text-transform:uppercase;color:var(--navy);}
+.logo span{color:var(--gold);}
+.logo small{display:block;font-family:'Inter',sans-serif;font-size:9px;letter-spacing:3px;color:var(--light);text-transform:uppercase;font-weight:400;margin-top:2px;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mid);text-decoration:none;transition:color .3s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{background:var(--navy);color:#fff;padding:10px 22px;font-size:10px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Inter',sans-serif;transition:background .3s;}
+.nav-cta:hover{background:var(--blue);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 55%,var(--blue) 100%);position:relative;overflow:hidden;padding:120px 5% 80px;}
+.hero-orb1{position:absolute;top:-100px;right:-100px;width:600px;height:600px;border-radius:50%;background:rgba(197,164,106,0.06);pointer-events:none;}
+.hero-orb2{position:absolute;bottom:-150px;left:-150px;width:500px;height:500px;border-radius:50%;background:rgba(27,79,114,0.4);pointer-events:none;}
+.hero-line{position:absolute;top:0;left:50%;width:1px;height:100%;background:rgba(197,164,106,0.08);}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.1fr 0.9fr;gap:80px;align-items:center;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(197,164,106,0.12);border:1px solid rgba(197,164,106,0.3);color:var(--gold);font-size:10px;letter-spacing:3px;text-transform:uppercase;padding:8px 18px;margin-bottom:28px;}
+.hero h1{font-family:'Playfair Display',serif;font-size:54px;font-weight:300;line-height:1.2;color:#fff;margin-bottom:10px;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{font-family:'Playfair Display',serif;font-size:18px;font-weight:300;color:rgba(255,255,255,0.5);margin-bottom:24px;font-style:italic;}
+.hero-desc{font-size:13px;line-height:1.9;color:rgba(255,255,255,0.6);margin-bottom:36px;max-width:440px;}
+.hero-stars{display:flex;align-items:center;gap:10px;margin-bottom:36px;}
+.s-gold{color:var(--gold);font-size:18px;letter-spacing:1px;}
+.s-txt{font-size:11px;color:rgba(255,255,255,0.45);letter-spacing:1px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-gold{background:var(--gold);color:#fff;padding:14px 32px;font-size:10px;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Inter',sans-serif;transition:background .3s;}
+.btn-gold:hover{background:var(--gold2);}
+.btn-glass{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:13px 28px;font-size:10px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-family:'Inter',sans-serif;transition:all .3s;}
+.btn-glass:hover{background:rgba(255,255,255,0.15);}
+/* Hero right panel */
+.hero-panel{display:flex;flex-direction:column;gap:1px;}
+.panel-header{background:rgba(197,164,106,0.12);border:1px solid rgba(197,164,106,0.25);padding:24px 28px;margin-bottom:1px;}
+.panel-header h3{font-family:'Playfair Display',serif;font-size:16px;font-weight:400;color:var(--gold);margin-bottom:6px;}
+.panel-header p{font-size:11px;color:rgba(255,255,255,0.5);line-height:1.6;}
+.panel-cards{display:grid;grid-template-columns:1fr 1fr;gap:1px;}
+.pcard{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:22px 20px;}
+.pcard-icon{font-size:22px;margin-bottom:10px;}
+.pcard h4{font-size:12px;font-weight:500;color:#fff;margin-bottom:5px;letter-spacing:.5px;}
+.pcard p{font-size:11px;color:rgba(255,255,255,0.4);line-height:1.5;}
+
+/* SECTION */
+.section{padding:90px 5%;}
+.section-inner{max-width:1100px;margin:0 auto;}
+.section-header{text-align:center;margin-bottom:64px;}
+.stag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:block;}
+.stitle{font-family:'Playfair Display',serif;font-size:38px;font-weight:300;color:var(--navy);}
+.ssub{font-size:13px;color:var(--light);margin-top:14px;line-height:1.8;max-width:520px;margin-left:auto;margin-right:auto;}
+
+/* SERVICIOS */
+.srv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:rgba(13,27,42,0.08);}
+.srv-item{background:var(--white);padding:40px 30px;border-bottom:3px solid transparent;transition:border-color .3s,transform .3s;}
+.srv-item:hover{border-color:var(--gold);transform:translateY(-3px);}
+.srv-num{font-family:'Playfair Display',serif;font-size:44px;font-weight:300;color:rgba(197,164,106,0.15);line-height:1;margin-bottom:14px;}
+.srv-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:400;color:var(--navy);margin-bottom:10px;}
+.srv-line{width:28px;height:1px;background:var(--gold);margin:12px 0;}
+.srv-desc{font-size:12px;color:var(--light);line-height:1.7;}
+.srv-tech{display:inline-block;margin-top:12px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);background:rgba(197,164,106,0.08);padding:4px 10px;}
+
+/* DOCTORA STRIP */
+.doc-strip{background:var(--snow);padding:90px 5%;}
+.doc-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.doc-badge{display:inline-block;background:var(--gold);color:#fff;font-size:9px;letter-spacing:3px;text-transform:uppercase;padding:7px 16px;margin-bottom:20px;}
+.doc-title{font-family:'Playfair Display',serif;font-size:36px;font-weight:300;color:var(--navy);line-height:1.3;margin-bottom:20px;}
+.doc-title em{font-style:italic;color:var(--gold);}
+.doc-desc{font-size:13px;color:var(--mid);line-height:1.9;margin-bottom:28px;}
+.doc-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.doc-list li{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:var(--mid);line-height:1.6;}
+.doc-list li::before{content:'✦';color:var(--gold);font-size:10px;margin-top:2px;flex-shrink:0;}
+.tech-boxes{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.tech-box{background:var(--white);border:1px solid rgba(197,164,106,0.2);padding:24px;text-align:center;}
+.tech-box-icon{font-size:28px;margin-bottom:10px;}
+.tech-box h4{font-family:'Playfair Display',serif;font-size:16px;font-weight:400;color:var(--navy);margin-bottom:6px;}
+.tech-box p{font-size:11px;color:var(--light);line-height:1.5;}
+.tech-tag{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);display:block;margin-top:8px;}
+
+/* HORARIO */
+.hor-section{background:var(--navy);padding:90px 5%;}
+.hor-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.hor-title{font-family:'Playfair Display',serif;font-size:36px;font-weight:300;color:#fff;margin-bottom:8px;}
+.hor-sub{font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:36px;}
+.hor-row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid rgba(255,255,255,0.07);}
+.hor-row:first-child{border-top:1px solid rgba(255,255,255,0.07);}
+.hor-day{font-size:12px;color:rgba(255,255,255,0.55);letter-spacing:.5px;}
+.hor-time{font-size:12px;color:#fff;font-weight:500;}
+.hor-closed{font-size:12px;color:rgba(255,255,255,0.25);font-style:italic;}
+.hor-cta{background:rgba(255,255,255,0.04);border:1px solid rgba(197,164,106,0.2);padding:40px;}
+.hor-cta h3{font-family:'Playfair Display',serif;font-size:26px;font-weight:300;color:#fff;margin-bottom:12px;}
+.hor-cta p{font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:28px;line-height:1.8;}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#fff;padding:14px;font-size:10px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Inter',sans-serif;width:100%;margin-bottom:10px;transition:opacity .3s;}
+.wa-btn:hover{opacity:.88;}
+.tel-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:1px solid rgba(255,255,255,0.2);color:#fff;padding:13px;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:'Inter',sans-serif;width:100%;transition:border-color .3s;}
+.tel-btn:hover{border-color:var(--gold);}
+
+/* RESEÑAS */
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;}
+.rev-card{background:var(--snow);border-top:2px solid var(--gold);padding:36px;}
+.rev-stars{color:var(--gold);font-size:15px;letter-spacing:2px;margin-bottom:18px;}
+.rev-text{font-family:'Playfair Display',serif;font-size:17px;font-weight:300;font-style:italic;color:var(--navy);line-height:1.7;margin-bottom:18px;}
+.rev-author{font-size:10px;color:var(--light);letter-spacing:2px;text-transform:uppercase;}
+.rev-platform{font-size:10px;color:var(--gold);letter-spacing:1px;margin-top:4px;}
+
+/* CONTACTO */
+.cnt-section{background:var(--snow);padding:90px 5%;}
+.cnt-inner{max-width:1100px;margin:0 auto;}
+.cnt-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.cnt-block{margin-bottom:30px;}
+.cnt-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;display:block;}
+.cnt-val{font-family:'Playfair Display',serif;font-size:19px;font-weight:400;color:var(--navy);line-height:1.5;}
+.cnt-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px;}
+.btn-navy{background:var(--navy);color:#fff;padding:14px 28px;font-size:10px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Inter',sans-serif;transition:background .3s;}
+.btn-navy:hover{background:var(--blue);}
+.btn-outline-navy{background:transparent;border:1px solid var(--navy);color:var(--navy);padding:13px 24px;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:'Inter',sans-serif;transition:all .3s;}
+.btn-outline-navy:hover{background:var(--navy);color:#fff;}
+.map-box{background:linear-gradient(135deg,#D0DCE8,#B8CCDE);height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;}
+.map-box p{font-size:12px;color:var(--mid);text-align:center;line-height:1.7;letter-spacing:.5px;}
+.map-link{display:inline-block;background:var(--navy);color:#fff;padding:10px 22px;font-size:10px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:background .3s;}
+.map-link:hover{background:var(--blue);}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,0.35);text-align:center;padding:36px 5%;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:300;color:rgba(255,255,255,0.7);letter-spacing:4px;text-transform:uppercase;margin-bottom:10px;}
+.footer-logo span{color:var(--gold);}
+footer p{font-size:10px;letter-spacing:1.5px;}
+footer a{color:var(--gold);text-decoration:none;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero-inner,.doc-inner,.hor-inner,.cnt-grid{grid-template-columns:1fr;}
+  .hero h1{font-size:36px;}
+  .panel-cards{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .tech-boxes{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      Medistetic<span> ·</span>
+      <small>Dra. Núria Sanz · Martorell</small>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#doctora">La Clínica</a></li>
+      <li><a href="#horarios">Horarios</a></li>
+      <li><a href="#resenas">Opiniones</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <button class="nav-cta" onclick="window.open('https://wa.me/34699672008','_blank')">Pedir cita</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb1"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-line"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">⚕ Clínica Médico-Estética · Martorell</div>
+      <h1>Belleza con<br>respaldo <em>médico</em></h1>
+      <p class="hero-sub">Dirigida por la Dra. Núria Sanz</p>
+      <p class="hero-desc">Tratamientos avanzados de estética médica con la tecnología más innovadora del mercado. Resultados visibles, seguros y duraderos, personalizados para cada paciente.</p>
+      <div class="hero-stars">
+        <span class="s-gold">★★★★★</span>
+        <span class="s-txt">4.6 · Más de 57 opiniones en Google</span>
+      </div>
+      <div class="hero-btns">
+        <button class="btn-gold" onclick="window.open('https://wa.me/34699672008','_blank')">📲 Pedir cita por WhatsApp</button>
+        <button class="btn-glass" onclick="window.open('tel:+34699672008')">Llamar ahora</button>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="panel-header">
+        <h3>Tecnología de vanguardia</h3>
+        <p>Equipos de última generación para resultados clínicamente probados en cada sesión.</p>
+      </div>
+      <div class="panel-cards">
+        <div class="pcard">
+          <div class="pcard-icon">⚡</div>
+          <h4>Láser ENELKA</h4>
+          <p>Depilación láser de diodo. Definitivo y seguro.</p>
+        </div>
+        <div class="pcard">
+          <div class="pcard-icon">〰️</div>
+          <h4>Radiofrecuencia</h4>
+          <p>ZIONIC & SYMMED para firmeza y remodelación.</p>
+        </div>
+        <div class="pcard">
+          <div class="pcard-icon">💆</div>
+          <h4>Presoterapia</h4>
+          <p>Reduce celulitis y mejora la circulación.</p>
+        </div>
+        <div class="pcard">
+          <div class="pcard-icon">🌿</div>
+          <h4>Maderoterapia</h4>
+          <p>Técnica natural para modelar y tonificar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section" id="servicios" style="background:var(--white);">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="stag">Nuestros tratamientos</span>
+      <h2 class="stitle">Soluciones para cada necesidad</h2>
+      <p class="ssub">Combinamos tecnología médica avanzada con una atención completamente personalizada.</p>
+    </div>
+    <div class="srv-grid">
+      <div class="srv-item">
+        <div class="srv-num">01</div>
+        <div class="srv-name">Depilación Láser</div>
+        <div class="srv-line"></div>
+        <p class="srv-desc">Eliminación definitiva del vello con el sistema más eficaz y seguro del mercado. Resultados permanentes desde las primeras sesiones.</p>
+        <span class="srv-tech">ENELKA · Láser de Diodo</span>
+      </div>
+      <div class="srv-item">
+        <div class="srv-num">02</div>
+        <div class="srv-name">Tratamientos Faciales</div>
+        <div class="srv-line"></div>
+        <p class="srv-desc">Limpiezas profundas, dermaplaning, microdermoabrasión, tratamiento anti-acné y antiaging. Protocolos médicos personalizados.</p>
+        <span class="srv-tech">Medicina Estética</span>
+      </div>
+      <div class="srv-item">
+        <div class="srv-num">03</div>
+        <div class="srv-name">Tratamientos Corporales</div>
+        <div class="srv-line"></div>
+        <p class="srv-desc">Presoterapia, maderoterapia y bodyconcept para reducir la celulitis, mejorar la circulación y modelar la silueta.</p>
+        <span class="srv-tech">Bodyconcept · Presoterapia</span>
+      </div>
+      <div class="srv-item">
+        <div class="srv-num">04</div>
+        <div class="srv-name">Radiofrecuencia</div>
+        <div class="srv-line"></div>
+        <p class="srv-desc">Tecnología ZIONIC y SYMMED para tensar, reafirmar y rejuvenecer la piel de forma no invasiva con resultados inmediatos.</p>
+        <span class="srv-tech">ZIONIC · SYMMED</span>
+      </div>
+      <div class="srv-item">
+        <div class="srv-num">05</div>
+        <div class="srv-name">Uñas &amp; Manicura</div>
+        <div class="srv-line"></div>
+        <p class="srv-desc">Manicura y pedicura profesional con los mejores materiales. Acabados duraderos y cuidado completo de manos y pies.</p>
+        <span class="srv-tech">Cuidado Profesional</span>
+      </div>
+      <div class="srv-item">
+        <div class="srv-num">06</div>
+        <div class="srv-name">Pestañas &amp; Masajes</div>
+        <div class="srv-line"></div>
+        <p class="srv-desc">Extensión y diseño de pestañas para una mirada perfecta, más masajes corporales relajantes y terapéuticos.</p>
+        <span class="srv-tech">Bienestar Integral</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORA / CLÍNICA -->
+<section class="doc-strip" id="doctora">
+  <div class="doc-inner">
+    <div>
+      <div class="doc-badge">La Clínica</div>
+      <h2 class="doc-title">Medicina estética<br>con <em>criterio médico</em></h2>
+      <p class="doc-desc">Medistetic es mucho más que un centro de estética. Bajo la dirección de la <strong>Dra. Núria Sanz</strong>, cada tratamiento está respaldado por criterios médicos rigurosos y equipos de tecnología certificada.</p>
+      <ul class="doc-list">
+        <li>Diagnóstico personalizado antes de cada tratamiento</li>
+        <li>Equipos homologados y de última generación</li>
+        <li>Protocolos seguros y resultados comprobados</li>
+        <li>Seguimiento continuo de cada paciente</li>
+        <li>Ambiente cómodo y atención cercana</li>
+      </ul>
+    </div>
+    <div class="tech-boxes">
+      <div class="tech-box">
+        <div class="tech-box-icon">⚡</div>
+        <h4>ENELKA</h4>
+        <p>Láser de diodo para depilación permanente</p>
+        <span class="tech-tag">Tecnología Láser</span>
+      </div>
+      <div class="tech-box">
+        <div class="tech-box-icon">〰️</div>
+        <h4>ZIONIC</h4>
+        <p>Radiofrecuencia para reafirmar y rejuvenecer</p>
+        <span class="tech-tag">Radiofrecuencia</span>
+      </div>
+      <div class="tech-box">
+        <div class="tech-box-icon">🔬</div>
+        <h4>SYMMED</h4>
+        <p>Sistema avanzado de radiofrecuencia corporal</p>
+        <span class="tech-tag">Estética Avanzada</span>
+      </div>
+      <div class="tech-box">
+        <div class="tech-box-icon">💧</div>
+        <h4>Presoterapia</h4>
+        <p>Drenaje linfático para circulación y celulitis</p>
+        <span class="tech-tag">Tratamiento Corporal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HORARIO -->
+<section class="hor-section" id="horarios">
+  <div class="hor-inner">
+    <div>
+      <span class="stag" style="text-align:left;">Horarios</span>
+      <h2 class="hor-title">Cuándo<br>estamos aquí</h2>
+      <p class="hor-sub">Reserva tu cita con antelación para asegurar tu hora.</p>
+      <div class="hor-row">
+        <span class="hor-day">Lunes</span>
+        <span class="hor-closed">Cerrado</span>
+      </div>
+      <div class="hor-row">
+        <span class="hor-day">Martes</span>
+        <span class="hor-time">10:30 – 20:00</span>
+      </div>
+      <div class="hor-row">
+        <span class="hor-day">Miércoles</span>
+        <span class="hor-time">10:30 – 20:00</span>
+      </div>
+      <div class="hor-row">
+        <span class="hor-day">Jueves</span>
+        <span class="hor-time">10:30 – 20:00</span>
+      </div>
+      <div class="hor-row">
+        <span class="hor-day">Viernes</span>
+        <span class="hor-closed">Cerrado</span>
+      </div>
+      <div class="hor-row">
+        <span class="hor-day">Sábado</span>
+        <span class="hor-closed">Cerrado</span>
+      </div>
+      <div class="hor-row">
+        <span class="hor-day">Domingo</span>
+        <span class="hor-closed">Cerrado</span>
+      </div>
+    </div>
+    <div class="hor-cta">
+      <h3>¿Lista para tu primera consulta?</h3>
+      <p>Contacta con nosotras por WhatsApp o teléfono. Te asesoraremos sin compromiso sobre el tratamiento más adecuado para ti.</p>
+      <button class="wa-btn" onclick="window.open('https://wa.me/34699672008','_blank')">💬 &nbsp;WhatsApp · +34 699 67 20 08</button>
+      <button class="tel-btn" onclick="window.open('tel:+34699672008')">📞 &nbsp;Llamar directamente</button>
+    </div>
+  </div>
+</section>
+
+<!-- RESEÑAS -->
+<section class="section" id="resenas" style="background:var(--white);">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="stag">Opiniones de pacientes</span>
+      <h2 class="stitle">Lo que dicen de nosotras</h2>
+      <p class="ssub">La satisfacción de nuestras pacientes es nuestro mayor aval.</p>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"Excelente servicio personal y profesionalidad completa. Llevo años yendo a tratamientos y estoy encantada."</p>
+        <span class="rev-author">— Paciente verificada</span>
+        <span class="rev-platform">Google · 5 estrellas</span>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"Siempre es un placer ir a los tratamientos, tanto corporales como faciales. El servicio es encantador, de excelentes profesionales."</p>
+        <span class="rev-author">— Paciente verificada</span>
+        <span class="rev-platform">Google · 5 estrellas</span>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"La calidad profesional se une a la calidad personal, preocupándose por el estado del cliente y adaptándose a sus necesidades."</p>
+        <span class="rev-author">— Paciente verificada</span>
+        <span class="rev-platform">Treatwell · 5 estrellas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="cnt-section" id="contacto">
+  <div class="cnt-inner">
+    <div class="section-header">
+      <span class="stag">Dónde encontrarnos</span>
+      <h2 class="stitle">Visítanos en Martorell</h2>
+    </div>
+    <div class="cnt-grid">
+      <div>
+        <div class="cnt-block">
+          <span class="cnt-label">📍 Dirección</span>
+          <div class="cnt-val">Av. Francesc Riera, 13<br>08760 Martorell, Barcelona</div>
+        </div>
+        <div class="cnt-block">
+          <span class="cnt-label">📞 Teléfono</span>
+          <div class="cnt-val">+34 699 67 20 08</div>
+        </div>
+        <div class="cnt-block">
+          <span class="cnt-label">🩺 Dirección médica</span>
+          <div class="cnt-val">Dra. Núria Sanz</div>
+        </div>
+        <div class="cnt-block">
+          <span class="cnt-label">🕐 Horario de atención</span>
+          <div class="cnt-val" style="font-size:14px;">Martes a Jueves · 10:30 – 20:00</div>
+        </div>
+        <div class="cnt-btns">
+          <button class="btn-navy" onclick="window.open('https://wa.me/34699672008','_blank')">💬 WhatsApp</button>
+          <button class="btn-outline-navy" onclick="window.open('https://www.google.es/maps/place/M/@41.4806173,1.911051,17z','_blank')">📍 Ver en Maps</button>
+        </div>
+      </div>
+      <div class="map-box">
+        <div style="font-size:48px;">📍</div>
+        <p>Av. Francesc Riera, 13<br>08760 Martorell, Barcelona</p>
+        <a class="map-link" href="https://www.google.es/maps/place/M/@41.4806173,1.911051,17z" target="_blank">Abrir en Google Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Medistetic<span> ·</span></div>
+  <p style="margin-bottom:6px;">Clínica Médico-Estética · Dra. Núria Sanz · Av. Francesc Riera, 13 · Martorell</p>
+  <p>© 2026 Medistetic · <a href="tel:+34699672008">+34 699 67 20 08</a></p>
+</footer>
+
+</body>
+</html>
